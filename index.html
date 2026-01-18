@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的古典乐聆听日记</title>
+    <link rel="stylesheet" href="learn-map.css">
+    <link rel="stylesheet" href="museum.css">
+    <script src="museum.js"></script>
+    <script src="autoInput.js"></script>
+    <script src="galaxy.js"></script>
+    <script src="timeline.js"></script>
+    <script src="learn-paths.js"></script>
+    <script src="learnPage.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app">
+    <!-- 侧边栏 -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="app-logo">
+                <div class="logo-icon">🎵</div>
+                <div class="logo-text">
+                    <div class="logo-title">古典乐聆听编年史</div>
+                    <div class="logo-subtitle">你的私人音乐记忆</div>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <span>‹</span>
+            </button>
+        </div>
+        
+        <div class="sidebar-content">
+            <!-- 用户信息 -->
+            <!-- 修改侧边栏的用户信息部分 -->
+            <div class="user-info">
+                <div class="user-avatar" id="user-level-icon">🎧</div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">古典乐爱好者</div>
+                    <div class="user-level">
+                        <div class="level-badge" id="level-badge">
+                            <span class="level-text" id="level-text">等级 1</span>
+                            <span class="level-title" id="level-title">入门听众</span>
+                        </div>
+                    </div>
+                    <div class="user-stats">
+                        <span id="user-total-listens">0</span> 次聆听 • 
+                        <span id="user-total-hours">0</span> 小时 •
+                        <span id="user-points">0</span> 成就点
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 主导航 -->
+            <nav class="main-nav">
+                <div class="nav-section">
+
+                    <a href="#learning" class="nav-link" data-page="learning">
+                        <span class="nav-icon">📑</span>
+                        <span class="nav-text">学习路径</span>
+                    </a>
+                    <div class="nav-title">记录</div>
+                    <a href="#home" class="nav-link active" data-page="home">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-text">快速记录</span>
+                    </a>
+                    <a href="#history" class="nav-link" data-page="history">
+                        <span class="nav-icon">📖</span>
+                        <span class="nav-text">聆听历史</span>
+                    </a><!-- 在侧边栏导航中添加等级页面链接 -->
+                    <a href="#levels" class="nav-link" data-page="levels">
+                        <span class="nav-icon">⭐</span>
+                        <span class="nav-text">等级系统</span>
+                    </a>
+                    <a href="#galaxy" class="nav-link" data-page="galaxy" id="nav-galaxy">
+                        <span class="nav-icon">🌌</span>
+                        <span class="nav-text">星空可视化</span>
+                    </a>
+                    <a href="#museum" class="nav-link" data-page="museum">
+                        <span class="nav-icon">🏛️</span>
+                        <span class="nav-text">音乐博物馆</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-title">分析</div>
+                    <a href="#stats" class="nav-link" data-page="stats">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">统计概览</span>
+                    </a>
+                    <a href="#deep-stats" class="nav-link" data-page="deep-stats">
+                        <span class="nav-icon">🔬</span>
+                        <span class="nav-text">深度统计</span>
+                        <span class="nav-badge" id="deep-stats-badge">🔒</span>
+                    </a>
+                    <a href="#timeline" class="nav-link" data-page="timeline">
+                        <span class="nav-icon">📜</span>
+                        <span class="nav-text">音乐年谱</span>
+                    </a>
+                    <a href="#explore" class="nav-link" data-page="explore">
+                        <span class="nav-icon">🔍</span>
+                        <span class="nav-text">探索发现</span>
+                    </a>
+                    <a href="#achievements" class="nav-link" data-page="achievements">
+                        <span class="nav-icon">🏆</span>
+                        <span class="nav-text">成就系统</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-title">我的音乐</div>
+                    <a href="#composers" class="nav-link" data-page="composers">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-text">作曲家</span>
+                    </a>
+                    <a href="#works" class="nav-link" data-page="works">
+                        <span class="nav-icon">🎶</span>
+                        <span class="nav-text">作品库</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-title">系统</div>
+                    <a href="#settings" class="nav-link" data-page="settings">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">设置</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <!-- 快速统计 -->
+            <div class="sidebar-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="sidebar-composers">0</div>
+                    <div class="stat-label">作曲家</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="sidebar-genres">0</div>
+                    <div class="stat-label">作品类型</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="sidebar-days">0</div>
+                    <div class="stat-label">活跃天数</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-number" id="sidebar-duration">0</div>
+                    <div class="stat-label">总时长</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="sidebar-points">0</div>
+                    <div class="stat-label">成就点</div>
+                </div>
+
+                
+            </div>
+
+            <!-- 成就预览 -->
+                <div class="achievements-preview">
+                    <div class="preview-header">
+                        <span class="preview-icon">🏆</span>
+                        <span class="preview-title">最新成就</span>
+                    </div>
+                    <div class="preview-list" id="achievements-preview">
+                        <!-- 最新解锁的成就 -->
+                    </div>
+                    <a href="#achievements" class="view-all-btn" data-page="achievements">查看所有成就 →</a>
+                </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <button class="export-btn" onclick="exportData()">
+                <span>📤</span> 导出数据
+            </button>
+        </div>
+    </div>
+    
+    <!-- 主内容区域 -->
+    <div class="main-content" id="main-content">
+        <!-- 顶部导航 -->
+        <div class="top-nav">
+            <div class="breadcrumb" id="breadcrumb">
+                <span class="breadcrumb-item active">快速记录</span>
+            </div>
+            <div class="top-nav-actions">
+                <button class="top-nav-btn" id="current-date">
+                    <span>📅</span>
+                    <span id="date-display">今天</span>
+                </button>
+                <button class="top-nav-btn" onclick="showQuickStats()">
+                    <span>📈</span>
+                    <span>今日统计</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面容器 -->
+        <div class="pages-container">
+            <!-- 首页：快速记录 -->
+            <div class="page active" id="page-home">
+                <div class="record-card">
+                    <h1>🎵 今天听了什么古典乐？</h1>
+                    
+                    <!-- 作曲家输入框修改 -->
+                    <div class="form-group">
+                        <label>作曲家</label>
+                        <div class="input-with-dropdown">
+                            <input type="text" id="composer" placeholder="例如：贝多芬" list="composers-list">
+                            <datalist id="composers-list">
+                                <!-- 作曲家选项会动态生成 -->
+                            </datalist>
+                            <button type="button" class="dropdown-btn" onclick="showComposerSelection()">
+                                <span>▼</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 作品输入框修改 -->
+                    <div class="form-group">
+                        <label>作品</label>
+                        <div class="input-with-dropdown">
+                            <input type="text" id="piece" placeholder="例如：第五交响曲" list="pieces-list">
+                            <datalist id="pieces-list">
+                                <!-- 作品选项会动态生成 -->
+                            </datalist>
+                            <button type="button" class="dropdown-btn" onclick="showPieceSelection()">
+                                <span>▼</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>感受如何？</label>
+                        <div class="mood-buttons">
+                            <button class="mood" data-mood="平静">😌 平静</button>
+                            <button class="mood" data-mood="激昂">🎭 激昂</button>
+                            <button class="mood" data-mood="忧伤">💙 忧伤</button>
+                            <button class="mood" data-mood="欢快">✨ 欢快</button>
+
+                            <button class="mood" data-mood="愤怒">💢 愤怒</button>
+
+                            <button class="mood" data-mood="新奇">⭐ 新奇</button>
+
+                            <button class="mood" data-mood="感动">😹 感动</button>
+
+                            <button class="mood" data-mood="放松">😌 放松</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 作品类型选择 -->
+                    <div class="form-group">
+                        <label>作品类型</label>
+                        <div class="genre-buttons">
+                            <button class="genre" data-genre="交响曲">🎻 交响曲</button>
+                            <button class="genre" data-genre="协奏曲">🎹 协奏曲</button>
+                            <button class="genre" data-genre="奏鸣曲">🎹 奏鸣曲</button>
+                            <button class="genre" data-genre="室内乐">🎶 室内乐</button>
+                            <button class="genre" data-genre="歌剧">🎭 歌剧</button>
+                            <button class="genre" data-genre="其他">🎵 其他</button>
+                        </div>
+                    </div>
+                    <!-- 作品时代选择 -->
+                    <div class="form-group">
+                        <label>作品时代</label>
+                        <div class="era-buttons">
+                            <button class="era" data-era="中世纪">🎻 中世纪</button>
+                            <button class="era" data-era="巴洛克">🎻 巴洛克</button>
+                            <button class="era" data-era="古典主义">🎹 古典主义</button>
+                            <button class="era" data-era="浪漫主义">🎵 浪漫主义</button>
+                            <button class="era" data-era="现代">🎶 现代</button>
+                        </div>
+                    </div>
+
+                    <!-- 聆听评分选择 -->
+                    <div class="form-group">
+                        <label>评分</label>
+                        <div class="score-buttons">
+                            <button class="score" data-score="⭐">⭐</button>
+                            <button class="score" data-score="⭐⭐">⭐⭐</button>
+                            <button class="score" data-score="⭐⭐⭐">⭐⭐⭐</button>
+                            <button class="score" data-score="⭐⭐⭐⭐">⭐⭐⭐⭐</button>
+                            <button class="score" data-score="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 版本输入框修改 -->
+                    <div class="form-group">
+                        <label>版本信息（可选）</label>
+                        <div class="input-with-dropdown">
+                            <input type="text" id="version" placeholder="例如：卡拉扬/柏林爱乐 1987年" list="versions-list">
+                            <datalist id="versions-list">
+                                <!-- 版本选项会动态生成 -->
+                            </datalist>
+                            <button type="button" class="dropdown-btn" onclick="showVersionSelection()">
+                                <span>▼</span>
+                            </button>
+                        </div>
+                        <div class="version-examples">
+                            例如：<span>卡拉扬/柏林爱乐</span>、<span>伯恩斯坦/维也纳爱乐</span>、<span>古尔德演奏</span>
+                        </div>
+                    </div>
+
+                    <!-- 聆听时长 -->
+                    <div class="form-group">
+                        <label>聆听时长（分钟）</label>
+                        <div class="duration-input">
+                            <input type="number" id="duration" placeholder="例如：45" min="1" max="300" step="1">
+                            <div class="duration-hint">
+                                例如：<span>5</span>（短曲）、<span>15</span>（乐章）、<span>40</span>（完整作品）
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 备注 -->
+                    <div class="form-group">
+                        <label>备注（可选）</label>
+                        <div class="version-input">
+                            <input type="text" id="note" placeholder="说说感受和联想">
+                        </div>
+                    </div>
+                    
+                    <button id="save-btn" class="save-btn">记下这次聆听</button>
+                </div>
+                
+                <!-- 今日记录 -->
+                <div class="today-records">
+                    <h2>📝 今日记录</h2>
+                    <div class="records-list" id="today-records">
+                        <!-- 今日记录会动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 作曲家选择模态框 -->
+                <div class="selection-modal" id="composer-selection-modal">
+                    <div class="selection-modal-content">
+                        <div class="selection-modal-header">
+                            <h3>选择作曲家</h3>
+                            <button class="close-selection" onclick="closeSelectionModal('composer')">×</button>
+                        </div>
+                        <div class="selection-search">
+                            <input type="text" id="composer-selection-search" placeholder="搜索作曲家...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <div class="selection-list" id="composer-selection-list">
+                            <!-- 作曲家列表会动态生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品选择模态框 -->
+                <div class="selection-modal" id="piece-selection-modal">
+                    <div class="selection-modal-content">
+                        <div class="selection-modal-header">
+                            <h3>选择作品</h3>
+                            <button class="close-selection" onclick="closeSelectionModal('piece')">×</button>
+                        </div>
+                        <div class="selection-search">
+                            <input type="text" id="piece-selection-search" placeholder="搜索作品...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <div class="selection-list" id="piece-selection-list">
+                            <!-- 作品列表会动态生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 版本选择模态框 -->
+                <div class="selection-modal" id="version-selection-modal">
+                    <div class="selection-modal-content">
+                        <div class="selection-modal-header">
+                            <h3>选择版本</h3>
+                            <button class="close-selection" onclick="closeSelectionModal('version')">×</button>
+                        </div>
+                        <div class="selection-search">
+                            <input type="text" id="version-selection-search" placeholder="搜索版本...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <div class="selection-list" id="version-selection-list">
+                            <!-- 版本列表会动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 学习路径页面 -->
+            <div class="page" id="page-learning">
+                <div class="page-header">
+                    <h1>📚 个人音乐学习路径</h1>
+                    <div class="learning-intro">
+                        将你的聆听转化为有目标的学习旅程，系统性地探索古典乐世界
+                    </div>
+                </div>
+                
+                <div class="learning-container">
+                    <!-- 学习概览 -->
+                    <div class="learning-overview">
+                        <div class="overview-stats">
+                            <div class="overview-stat">
+                                <div class="stat-number" id="completed-paths">0</div>
+                                <div class="stat-label">已完成路径</div>
+                            </div>
+                            <div class="overview-stat">
+                                <div class="stat-number" id="in-progress-paths">0</div>
+                                <div class="stat-label">进行中路径</div>
+                            </div>
+                            <div class="overview-stat">
+                                <div class="stat-number" id="total-knowledge">0</div>
+                                <div class="stat-label">掌握知识点</div>
+                            </div>
+                            <div class="overview-stat">
+                                <div class="stat-number" id="learning-score">0</div>
+                                <div class="stat-label">学习分数</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 知识树 -->
+                        <div class="knowledge-tree-section">
+                            <h2>🌳 你的音乐知识树</h2>
+                            <div class="knowledge-tree-container">
+                                <div class="knowledge-tree" id="knowledge-tree">
+                                    <!-- 知识树会动态生成 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 学习路径列表 -->
+                    <div class="learning-paths-section">
+                        <h2>🗺️ 作曲家学习路径</h2>
+                        <div class="paths-filter">
+                            <button class="filter-btn active" data-filter="all">全部</button>
+                            <button class="filter-btn" data-filter="completed">已完成</button>
+                            <button class="filter-btn" data-filter="in-progress">进行中</button>
+                            <button class="filter-btn" data-filter="not-started">未开始</button>
+                        </div>
+                        
+                        <div class="paths-grid" id="paths-grid">
+                            <!-- 学习路径卡片会动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 学习成就 -->
+                    <div class="learning-achievements-section">
+                        <h2>🏆 学习成就</h2>
+                        <div class="learning-achievements-grid" id="learning-achievements-grid">
+                            <!-- 学习成就卡片会动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 已获证书 -->
+                    <div class="certificates-section">
+                        <h2>🎓 已获证书</h2>
+                        <div class="certificates-grid" id="certificates-grid">
+                            <!-- 证书卡片会动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习路径详情模态框 -->
+            <div class="modal" id="path-detail-modal">
+                <div class="modal-content modal-large">
+                    <button class="modal-close" onclick="closePathDetail()">×</button>
+                    <div class="path-detail-content" id="path-detail-content">
+                        <!-- 路径详情会动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 证书详情模态框 -->
+            <div class="modal" id="certificate-modal">
+                <div class="modal-content modal-certificate">
+                    <button class="modal-close" onclick="closeCertificateModal()">×</button>
+                    <div class="certificate-content" id="certificate-content">
+                        <!-- 证书详情会动态生成 -->
+                    </div>
+                </div>
+            </div>
+            <!-- 历史记录页面 -->
+            <div class="page" id="page-history">
+                <div class="page-header">
+                    <h1>📖 聆听历史</h1>
+                    <div class="page-actions">
+                        <div class="search-box">
+                            <input type="text" id="history-search" placeholder="搜索作曲家或作品...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <select id="history-sort">
+                            <option value="newest">最新在前</option>
+                            <option value="oldest">最早在前</option>
+                            <option value="composer">按作曲家</option>
+                            <option value="piece">按作品</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="history-filters">
+                    <!-- 筛选器会动态生成 -->
+                </div>
+                
+                <div class="history-list" id="page-history-list">
+                    <!-- 历史记录会动态生成 -->
+                </div>
+            </div>
+            <!-- 星空可视化页面 -->
+            <div class="page" id="page-galaxy">
+                <div class="page-header">
+                    <div class="galaxy-header">
+                        <div class="galaxy-title">
+                            <h1>🌌 古典乐星空</h1>
+                            <div class="galaxy-subtitle" id="galaxy-status">加载你的音乐宇宙...</div>
+                        </div>
+                        <div class="galaxy-controls">
+                            <div class="control-group">
+                                <label>缩放</label>
+                                <input type="range" id="zoom-slider" min="1" max="10" value="3" step="0.5">
+                                <span id="zoom-value">3x</span>
+                            </div>
+                            <div class="control-group">
+                                <label>速度</label>
+                                <input type="range" id="speed-slider" min="0.1" max="5" value="1" step="0.1">
+                                <span id="speed-value">1x</span>
+                            </div>
+                            <div class="control-group">
+                                <button class="control-btn" id="reset-view">重置视图</button>
+                                <button class="control-btn" id="auto-rotate">暂停旋转</button>
+                                <button class="control-btn" id="center-view">中心视图</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="galaxy-info-panel">
+                        <div class="info-card">
+                            <div class="info-icon">🌠</div>
+                            <div class="info-content">
+                                <div class="info-title" id="galaxy-count">0</div>
+                                <div class="info-label">作曲家星系</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">⭐</div>
+                            <div class="info-content">
+                                <div class="info-title" id="star-count">0</div>
+                                <div class="info-label">作品恒星</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">🪐</div>
+                            <div class="info-content">
+                                <div class="info-title" id="planet-count">0</div>
+                                <div class="info-label">版本行星</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">✨</div>
+                            <div class="info-content">
+                                <div class="info-title" id="total-listens-galaxy">0</div>
+                                <div class="info-label">总聆听次数</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="galaxy-container">
+                    <!-- 星空画布容器 -->
+                    <div class="canvas-wrapper">
+                        <canvas id="galaxy-canvas"></canvas>
+                        <div class="canvas-overlay" id="canvas-overlay">
+                            <!-- 信息提示和交互区域 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 侧边信息面板 -->
+                    <div class="galaxy-sidebar">
+                        <div class="sidebar-section">
+                            <h3>🔭 当前焦点</h3>
+                            <div class="focus-info" id="focus-info">
+                                <div class="focus-empty">
+                                    <div class="empty-icon">👆</div>
+                                    <div class="empty-text">点击星空中的物体查看详情</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-section">
+                            <h3>🗺️ 星系列表</h3>
+                            <div class="galaxy-list" id="galaxy-list">
+                                <!-- 作曲家星系列表会动态生成 -->
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-section">
+                            <h3>🎮 操作指南</h3>
+                            <div class="controls-guide">
+                                <div class="guide-item">
+                                    <span class="guide-key">鼠标滚轮</span>
+                                    <span class="guide-action">缩放视图</span>
+                                </div>
+                                <div class="guide-item">
+                                    <span class="guide-key">拖动星空</span>
+                                    <span class="guide-action">平移视图</span>
+                                </div>
+                                <div class="guide-item">
+                                    <span class="guide-key">点击物体</span>
+                                    <span class="guide-action">查看详情</span>
+                                </div>
+                                <div class="guide-item">
+                                    <span class="guide-key">双击物体</span>
+                                    <span class="guide-action">快速跳转</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 星空解锁提示 -->
+                <div class="unlock-message" id="unlock-message">
+                    <div class="unlock-content">
+                        <div class="unlock-icon">🔒</div>
+                        <div class="unlock-text">
+                            <h3>星空可视化已锁定</h3>
+                            <p>达到 <span class="unlock-level">4级（音乐鉴赏家）</span> 后解锁此功能</p>
+                            <div class="unlock-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="unlock-progress-fill"></div>
+                                </div>
+                                <div class="progress-text">
+                                    当前等级：<span id="current-level-galaxy">1</span> / 
+                                    需要等级：<span id="required-level-galaxy">4</span>
+                                </div>
+                            </div>
+                            <button class="unlock-btn" onclick="navigateToPage('levels')">前往升级</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 个人音乐年谱页面 -->
+            <div class="page" id="page-timeline">
+                <div class="page-header">
+                    <h1>📜 我的音乐年谱</h1>
+                    <div class="level-required">
+                                
+                        <span class="level-badge">需要等级 5</span>
+                        <span class="level-desc">音乐学者专属功能</span>
+                    
+                    </div>
+                </div>
+                
+                <!-- 年份导航 -->
+                <div class="year-navigation" id="year-navigation">
+                    <!-- 年份标签会动态生成 -->
+                </div>
+                
+                <!-- 年谱主体 -->
+                <div class="timeline-container">
+                    <!-- 左侧：时间轴 -->
+                    <div class="timeline-sidebar">
+                        <!-- 时间线导航 -->
+                        <div class="timeline-nav" id="timeline-nav">
+                            <!-- 时间线节点会动态生成 -->
+                        </div>
+                        
+                        <!-- 年份统计 -->
+                        <div class="year-stats-card">
+                            <h3>📊 年度统计</h3>
+                            <div class="year-stats" id="year-stats">
+                                <!-- 年度统计数据会动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 右侧：年谱内容 -->
+                    <div class="timeline-content">
+                        <!-- 情绪天气报告 -->
+                        <div class="weather-report-section">
+                            <h2>🌤️ 情绪天气报告</h2>
+                            <div class="weather-intro">
+                                你的音乐情绪如天气般变化，记录着每个月的内心气候
+                            </div>
+                            <div class="weather-grid" id="weather-grid">
+                                <!-- 月度天气卡片会动态生成 -->
+                            </div>
+                            <div class="weather-legend">
+                                <div class="legend-item">
+                                    <div class="weather-icon sunny">☀️</div>
+                                    <span>平静/愉悦</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="weather-icon cloudy">⛅</div>
+                                    <span>复杂/深沉</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="weather-icon rainy">🌧️</div>
+                                    <span>忧伤/内省</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="weather-icon stormy">⚡</div>
+                                    <span>激昂/强烈</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 音乐DNA报告 -->
+                        <div class="dna-report-section">
+                            <h2>🧬 年度音乐DNA</h2>
+                            <div class="dna-intro">
+                                你的音乐品味如同DNA，每年都在进化，形成独特的音乐人格
+                            </div>
+                            <div class="dna-visualization" id="dna-visualization">
+                                <!-- DNA可视化会动态生成 -->
+                            </div>
+                            <div class="dna-breakdown">
+                                <div class="dna-factor" id="dna-composer">
+                                    <h4>👥 作曲家基因</h4>
+                                    <div class="dna-progress" id="composer-dna"></div>
+                                </div>
+                                <div class="dna-factor" id="dna-genre">
+                                    <h4>🎭 类型基因</h4>
+                                    <div class="dna-progress" id="genre-dna"></div>
+                                </div>
+                                <div class="dna-factor" id="dna-mood">
+                                    <h4>😌 情绪基因</h4>
+                                    <div class="dna-progress" id="mood-dna"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 里程碑时间线 -->
+                        <div class="milestones-section">
+                            <h2>🏆 音乐里程碑</h2>
+                            <div class="milestones-timeline" id="milestones-timeline">
+                                <!-- 里程碑会动态生成 -->
+                            </div>
+                        </div>
+                        
+                        <!-- 年度总结 -->
+                        <div class="year-summary-section">
+                            <h2>📝 年度音乐故事</h2>
+                            <div class="summary-card" id="year-summary">
+                                <!-- 年度总结会动态生成 -->
+                            </div>
+                            <button class="generate-report-btn" onclick="generateAnnualReport()">
+                                📄 生成年度报告
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 统计概览页面 -->
+            <div class="page" id="page-stats">
+                <div class="page-header">
+                    <h1>📊 统计概览</h1>
+                    <div class="time-range">
+                        <button class="time-btn active" data-range="all">全部时间</button>
+                        <button class="time-btn" data-range="year">今年</button>
+                        <button class="time-btn" data-range="month">本月</button>
+                        <button class="time-btn" data-range="week">本周</button>
+                    </div>
+                </div>
+                
+                <span id="stats" style="font-size:0.8rem;color:#888;font-weight:normal">
+                    <!-- 这里会显示统计信息 -->
+                </span>
+                <!-- 统计内容与之前相同 -->
+                <div class="stats-content">
+                    <!-- 概览卡片 -->
+                    <div class="overview-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon">🎵</div>
+                            <div class="stat-number" id="total-listens">0</div>
+                            <div class="stat-label">总聆听次数</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">👤</div>
+                            <div class="stat-number" id="total-composers">0</div>
+                            <div class="stat-label">作曲家数量</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-number" id="active-days">0</div>
+                            <div class="stat-label">活跃天数</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">❤️</div>
+                            <div class="stat-number" id="top-mood">-</div>
+                            <div class="stat-label">最常感受</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-number" id="total-duration">0</div>
+                            <div class="stat-label">总聆听时长</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-number" id="avg-duration">0</div>
+                            <div class="stat-label">平均时长</div>
+                        </div>
+                    </div>
+                    
+                            <!-- 图表区域 -->
+                            <div class="charts-container">
+                                <!-- 情绪分布图 -->
+                                <div class="chart-card">
+                                    <h3>情绪分布 <span class="chart-subtitle">不同心情的聆听次数</span></h3>
+                                    <div class="chart-container-static">
+                                        <div class="mood-chart" id="mood-chart">
+                                            <!-- 情绪柱状图会动态生成 -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 作曲家排行榜 -->
+                                <div class="chart-card">
+                                    <h3>作曲家排行榜 <span class="chart-subtitle">聆听次数最多的作曲家</span></h3>
+                                    <div class="chart-container">
+                                        <div class="composer-chart" id="composer-chart">
+                                            <!-- 作曲家排行榜会动态生成 -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 作品类型分布 -->
+                                <div class="chart-card">
+                                    <h3>作品类型分布 <span class="chart-subtitle">聆听的不同类型作品</span></h3>
+                                    <div class="chart-container">
+                                        <div class="genre-chart" id="genre-chart">
+                                            <!-- 作品类型图表会动态生成 -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 时长分析 -->
+                                <div class="chart-card">
+                                    <h3>⏱️ 时长分布 <span class="chart-subtitle">不同时长区间的作品数量</span></h3>
+                                    <div class="chart-container-static">
+                                        <div class="mood-chart" id="duration-chart">
+                                            <!-- 时长分布图会动态生成 -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 版本统计 -->
+                                <div class="chart-card">
+                                    <h3>版本多样性 <span class="chart-subtitle">同一作品的不同演绎</span></h3>
+                                    <div class="chart-container">
+                                        <div class="version-stats" id="version-stats">
+                                            <!-- 版本统计会动态生成 -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 等级信息卡片 -->
+                            <div class="level-section">
+                                <div class="level-card">
+                                    <div class="level-header">
+                                        <div class="level-icon" id="level-icon-main">🎵</div>
+                                        <div class="level-info">
+                                            <div class="level-name" id="level-name-main">入门听众</div>
+                                            <div class="level-desc" id="level-desc-main">刚开始探索古典乐世界</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="level-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="level-progress-fill" style="width: 0%"></div>
+                                        </div>
+                                        <div class="progress-labels">
+                                            <span class="current-level" id="current-level">1</span>
+                                            <span class="next-level" id="next-level">2</span>
+                                        </div>
+                                        <div class="progress-text" id="progress-text">0/100 点</div>
+                                    </div>
+                                    
+                                    <div class="level-factors">
+                                        <h4>等级构成</h4>
+                                        <div class="factors-grid" id="factors-grid">
+                                            <!-- 等级构成因素会动态生成 -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="level-rewards">
+                                        <h4>当前等级特权</h4>
+                                        <div class="rewards-list" id="rewards-list">
+                                            <!-- 等级特权会动态生成 -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 下一个等级预览 -->
+                                <div class="next-level-card">
+                                    <div class="next-level-header">
+                                        <h4>🎯 下一个等级</h4>
+                                        <div class="next-level-name" id="next-level-name">爱好者</div>
+                                    </div>
+                                    <div class="next-level-desc" id="next-level-desc"></div>
+                                    <div class="next-level-rewards" id="next-level-rewards">
+                                        <!-- 下一个等级特权会动态生成 -->
+                                    </div>
+                                    <div class="next-level-requirements" id="next-level-requirements">
+                                        <!-- 下一个等级要求会动态生成 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+
+                
+            </div>
+            <!-- 博物馆页面 -->
+            <div class="page" id="page-museum">
+                <div class="page-header">
+                    <h1>🏛️ 个人音乐博物馆</h1>
+                    <div class="museum-intro">
+                        基于你的聆听历史构建的虚拟音乐空间
+                        <div class="museum-stats">
+                            <span class="museum-stat">
+                                <span class="stat-number" id="museum-composers">0</span>
+                                <span class="stat-label">作曲家展厅</span>
+                            </span>
+                            <span class="museum-stat">
+                                <span class="stat-number" id="museum-eras">0</span>
+                                <span class="stat-label">时代画廊</span>
+                            </span>
+                            <span class="museum-stat">
+                                <span class="stat-number" id="museum-wings">0</span>
+                                <span class="stat-label">博物馆侧厅</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3D博物馆视图 -->
+                <div class="museum-3d-view" id="museum-3d-view">
+                    <div class="museum-building">
+                        <div class="museum-main-hall" id="museum-main-hall">
+                            <!-- 主大厅内容 -->
+                        </div>
+                        <div class="museum-wings" id="museum-wings">
+                            <!-- 侧翼展厅 -->
+                        </div>
+                    </div>
+                    
+                    <div class="museum-controls">
+                        <button class="museum-btn rotate-left" onclick="rotateMuseum('left')">↶</button>
+                        <button class="museum-btn zoom-in" onclick="zoomMuseum('in')">+</button>
+                        <button class="museum-btn reset-view" onclick="resetMuseumView()">⟲</button>
+                        <button class="museum-btn zoom-out" onclick="zoomMuseum('out')">-</button>
+                        <button class="museum-btn rotate-right" onclick="rotateMuseum('right')">↷</button>
+                    </div>
+                </div>
+                
+                <!-- 博物馆导航 -->
+                <div class="museum-navigation">
+                    <div class="nav-section">
+                        <h3>🏛️ 展览区域</h3>
+                        <div class="nav-buttons">
+                            <button class="nav-btn active" data-section="composers">作曲家纪念馆</button>
+                            <button class="nav-btn" data-section="eras">时代画廊</button>
+                            <button class="nav-btn" data-section="timeline">聆听足迹走廊</button>
+                            <button class="nav-btn" data-section="favorites">个人收藏室</button>
+                            <button class="nav-btn" data-section="milestones">里程碑展厅</button>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-section">
+                        <h3>🎯 快速访问</h3>
+                        <div class="quick-access" id="quick-access">
+                            <!-- 动态生成热门展厅 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 展览内容区域 -->
+                <div class="museum-content">
+                    <!-- 作曲家纪念馆 -->
+                    <div class="museum-section active" id="section-composers">
+                        <div class="section-header">
+                            <h2>👤 作曲家纪念馆</h2>
+                            <div class="section-stats">
+                                <span id="composer-count">0</span> 位作曲家
+                            </div>
+                        </div>
+                        
+                        <div class="composers-gallery" id="composers-gallery">
+                            <!-- 作曲家展厅卡片 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 时代画廊 -->
+                    <div class="museum-section" id="section-eras">
+                        <div class="section-header">
+                            <h2>🕰️ 时代画廊</h2>
+                            <div class="era-progress">
+                                <div class="progress-overview" id="era-progress-overview">
+                                    <!-- 时代进度概览 -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="eras-grid" id="eras-grid">
+                            <!-- 时代画廊卡片 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 聆听足迹走廊 -->
+                    <div class="museum-section" id="section-timeline">
+                        <div class="section-header">
+                            <h2>👣 聆听足迹走廊</h2>
+                            <div class="timeline-options">
+                                <button class="time-btn active" data-range="all">全部旅程</button>
+                                <button class="time-btn" data-range="year">今年足迹</button>
+                                <button class="time-btn" data-range="month">本月足迹</button>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-corridor" id="timeline-corridor">
+                            <!-- 时间线走廊 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 个人收藏室 -->
+                    <div class="museum-section" id="section-favorites">
+                        <div class="section-header">
+                            <h2>💎 个人收藏室</h2>
+                            <div class="favorites-stats">
+                                <span id="favorites-count">0</span> 件珍藏品
+                            </div>
+                        </div>
+                        
+                        <div class="favorites-room" id="favorites-room">
+                            <!-- 收藏品展示 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 里程碑展厅 -->
+                    <div class="museum-section" id="section-milestones">
+                        <div class="section-header">
+                            <h2>🏆 里程碑展厅</h2>
+                            <div class="milestone-progress">
+                                已解锁 <span id="milestone-count">0</span> 个里程碑
+                            </div>
+                        </div>
+                        
+                        <div class="milestones-hall" id="milestones-hall">
+                            <!-- 里程碑展品 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 深度统计页面 -->
+            <div class="page" id="page-deep-stats">
+                <div class="page-header">
+                    <h1>🔬 深度统计</h1>
+                    <div class="level-lock-message" id="deep-stats-lock">
+                        <div class="lock-icon">🔒</div>
+                        <div class="lock-message">
+                            <h3>深度统计已锁定</h3>
+                            <p>需要达到 <strong>等级 3（资深乐迷）</strong> 才能解锁此功能</p>
+                            <div class="current-level-info">
+                                你的当前等级：<span id="current-level-deep">1</span> - <span id="current-title-deep">入门听众</span>
+                            </div>
+                            <div class="level-progress-bar">
+                                <div class="progress-fill" id="deep-lock-progress" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text">还需 <span id="points-needed-deep">0</span> 分升级</div>
+                            <button class="primary-btn" onclick="navigateToPage('levels')">查看等级系统 →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="deep-stats-content" id="deep-stats-content" style="display: none;">
+                        <!-- 时间分析部分 -->
+                        <div class="deep-section">
+                            <div class="section-header">
+                                <h2>⏰ 时间分析</h2>
+                                <div class="time-range-selector">
+                                    <select id="deep-time-range">
+                                        <option value="all">全部时间</option>
+                                        <option value="year">今年</option>
+                                        <option value="month">本月</option>
+                                        <option value="week">本周</option>
+                                        <option value="custom">自定义范围</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- 聆听时长趋势图 -->
+                            <div class="chart-card-large">
+                                <div class="chart-header">
+                                    <h3>📈 聆听时长趋势</h3>
+                                    <div class="chart-actions">
+                                        <div class="view-toggle">
+                                            <button class="view-btn active" data-view="line">折线图</button>
+                                            <button class="view-btn" data-view="bar">柱状图</button>
+                                            <button class="view-btn" data-view="area">面积图</button>
+                                        </div>
+                                        <div class="aggregation-toggle">
+                                            <button class="agg-btn active" data-agg="daily">按日</button>
+                                            <button class="agg-btn" data-agg="weekly">按周</button>
+                                            <button class="agg-btn" data-agg="monthly">按月</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chart-container-large">
+                                    <canvas id="duration-trend-chart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <!-- 时间分布网格 -->
+                            <div class="time-grid">
+                                <!-- 周内分布 -->
+                                <div class="time-card">
+                                    <h3>📅 周内聆听分布</h3>
+                                    <div class="week-distribution" id="week-distribution-chart">
+                                        <!-- 周内分布图 -->
+                                    </div>
+                                </div>
+                                
+                                <!-- 日内时段分布 -->
+                                <div class="time-card">
+                                    <h3>🌅 日内聆听时段</h3>
+                                    <div class="hour-distribution" id="hour-distribution-chart">
+                                        <!-- 时段分布图 -->
+                                    </div>
+                                </div>
+                                
+                                <!-- 季节性分布 -->
+                                <div class="time-card">
+                                    <h3>🍂 季节性聆听分布</h3>
+                                    <div class="season-distribution" id="season-distribution-chart">
+                                        <!-- 季节性分布图 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 聆听习惯分析 -->
+                        <div class="deep-section">
+                            <div class="section-header">
+                                <h2>📊 聆听习惯分析</h2>
+                            </div>
+                            
+                            <div class="habit-grid">
+                                <!-- 情绪时间热力图 -->
+                                <div class="habit-card large">
+                                    <h3>😌 情绪时间热力图</h3>
+                                    <div class="mood-heatmap" id="mood-heatmap">
+                                        <!-- 情绪热力图 -->
+                                    </div>
+                                </div>
+                                
+                                <!-- 聆听情境分析 -->
+                                <div class="habit-card">
+                                    <h3>🎧 聆听情境分析</h3>
+                                    <div class="context-stats" id="context-stats">
+                                        <!-- 情境分析 -->
+                                    </div>
+                                </div>
+                                
+                                <!-- 专注度分析 -->
+                                <div class="habit-card">
+                                    <h3>🎯 聆听专注度</h3>
+                                    <div class="focus-analysis" id="focus-analysis">
+                                        <!-- 专注度分析 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 作品深度分析 -->
+                        <div class="deep-section">
+                            <div class="section-header">
+                                <h2>🎵 作品深度分析</h2>
+                            </div>
+                            
+                            <div class="work-analysis-grid">
+                                <!-- 作曲家关系图 -->
+                                <div class="work-card large">
+                                    <h3>🎼 作曲家影响关系图</h3>
+                                    <div class="composer-network" id="composer-network">
+                                        <!-- 作曲家关系图 -->
+                                    </div>
+                                </div>
+                                
+                                <!-- 作品类型演进 -->
+                                <div class="work-card">
+                                    <h3>🎭 作品类型演进</h3>
+                                    <div class="genre-evolution" id="genre-evolution-chart">
+                                        <!-- 类型演进图 -->
+                                    </div>
+                                </div>
+                                
+                                <!-- 版本偏好分析 -->
+                                <div class="work-card">
+                                    <h3>📀 版本偏好分析</h3>
+                                    <div class="version-preference" id="version-preference">
+                                        <!-- 版本偏好分析 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 个性化洞察 -->
+                        <div class="deep-section">
+                            <div class="section-header">
+                                <h2>💡 个性化洞察</h2>
+                            </div>
+                            
+                            <div class="insights-grid">
+                                <div class="insight-card" id="insight-1">
+                                    <div class="insight-icon">💡</div>
+                                    <div class="insight-content">
+                                        <h4>聆听模式</h4>
+                                        <p>计算中...</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-card" id="insight-2">
+                                    <div class="insight-icon">🎯</div>
+                                    <div class="insight-content">
+                                        <h4>偏好变化</h4>
+                                        <p>计算中...</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-card" id="insight-3">
+                                    <div class="insight-icon">📅</div>
+                                    <div class="insight-content">
+                                        <h4>周期性规律</h4>
+                                        <p>计算中...</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-card" id="insight-4">
+                                    <div class="insight-icon">🎵</div>
+                                    <div class="insight-content">
+                                        <h4>探索建议</h4>
+                                        <p>计算中...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 数据导出 -->
+                        <div class="deep-section">
+                            <div class="section-header">
+                                <h2>📤 高级数据导出</h2>
+                            </div>
+                            
+                            <div class="export-options">
+                                <button class="export-option-btn" onclick="exportDetailedCSV()">
+                                    <span class="export-icon">📊</span>
+                                    <div class="export-info">
+                                        <div class="export-title">详细CSV报告</div>
+                                        <div class="export-desc">包含所有统计数据的表格</div>
+                                    </div>
+                                </button>
+                                
+                                <button class="export-option-btn" onclick="exportAnalysisPDF()">
+                                    <span class="export-icon">📄</span>
+                                    <div class="export-info">
+                                        <div class="export-title">分析报告PDF</div>
+                                        <div class="export-desc">包含图表和洞察的完整报告</div>
+                                    </div>
+                                </button>
+                                
+                                <button class="export-option-btn" onclick="exportVisualization()">
+                                    <span class="export-icon">🎨</span>
+                                    <div class="export-info">
+                                        <div class="export-title">可视化图表包</div>
+                                        <div class="export-desc">所有图表的高清图片</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            
+            <!-- 探索发现页面 -->
+            <div class="page" id="page-explore">
+                <div class="page-header">
+                    <h1>🔍 探索发现</h1>
+                    <div class="explore-intro">
+                        基于你的聆听历史，发现新的音乐世界
+                    </div>
+                </div>
+                
+                <div class="explore-sections">
+                    <!-- 发现新作曲家 -->
+                    <div class="explore-section">
+                        <h2>🎵 发现新作曲家</h2>
+                        <div class="composers-grid" id="explore-composers">
+                            <!-- 推荐作曲家 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 重温旧爱 -->
+                    <div class="explore-section">
+                        <h2>❤️ 重温旧爱</h2>
+                        <div class="revisit-list" id="revisit-list">
+                            <!-- 久未听的作品 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 探索新类型 -->
+                    <div class="explore-section">
+                        <h2>🎭 探索新类型</h2>
+                        <div class="genre-suggestions" id="genre-suggestions">
+                            <!-- 类型建议 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 作曲家页面 -->
+            <div class="page" id="page-composers">
+                <div class="page-header">
+                    <h1>👤 作曲家</h1>
+                    <div class="page-actions">
+                        <div class="search-box">
+                            <input type="text" id="composer-search" placeholder="搜索作曲家...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="composers-overview">
+                    <div class="composers-grid" id="composers-grid">
+                        <!-- 作曲家卡片会动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 作品库页面 -->
+            <div class="page" id="page-works">
+                <div class="page-header">
+                    <h1>🎶 作品库</h1>
+                    <div class="page-actions">
+                        <div class="search-box">
+                            <input type="text" id="works-search" placeholder="搜索作品...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <select id="works-filter">
+                            <option value="all">全部类型</option>
+                            <option value="symphony">交响曲</option>
+                            <option value="concerto">协奏曲</option>
+                            <option value="sonata">奏鸣曲</option>
+                            <option value="chamber">室内乐</option>
+                            <option value="opera">歌剧</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="works-overview">
+                    <div class="works-grid" id="works-grid">
+                        <!-- 作品卡片会动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 设置页面 -->
+            <div class="page" id="page-settings">
+                <div class="page-header">
+                    <h1>⚙️ 设置</h1>
+                </div>
+                
+                <div class="settings-sections">
+                    <!-- 数据管理 -->
+                    <div class="settings-section">
+                        <h2>📊 数据管理</h2>
+                        <div class="settings-options">
+                            <button class="settings-btn" onclick="exportData()">
+                                <span>📤</span> 导出所有数据
+                            </button>
+                            <button class="settings-btn" onclick="importData()">
+                                <span>📥</span> 导入数据
+                            </button>
+                            <button class="settings-btn delete-btn" onclick="clearAllData()">
+                                <span>🗑️</span> 清除所有数据
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 显示设置 -->
+                    <div class="settings-section">
+                        <h2>🎨 显示设置</h2>
+                        <div class="settings-options">
+                            <div class="settings-item">
+                                <label>主题</label>
+                                <select id="theme-select">
+                                    <option value="dark">深色</option>
+                                    <option value="light">浅色</option>
+                                    <option value="auto">跟随系统</option>
+                                </select>
+                            </div>
+                            <div class="settings-item">
+                                <label>默认页面</label>
+                                <select id="default-page">
+                                    <option value="home">快速记录</option>
+                                    <option value="history">聆听历史</option>
+                                    <option value="stats">统计概览</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 关于 -->
+                    <div class="settings-section">
+                        <h2>ℹ️ 关于</h2>
+                        <div class="about-info">
+                            <p><strong>古典乐聆听编年史</strong></p>
+                            <p>版本: 4.6.31</p>
+                            <p>记录你的古典乐聆听旅程</p>
+                            <p>数据存储于浏览器本地，请定期导出备份</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 成就页面 -->
+            <div class="page" id="page-achievements">
+                <div class="page-header">
+                    <h1>🏆 成就系统</h1>
+                    <div class="achievement-summary">
+                        <div class="achievement-progress">
+                            <div class="progress-circle">
+                                <svg width="80" height="80" viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="36" stroke-width="8" stroke="#2a2744" fill="none"></circle>
+                                    <circle cx="40" cy="40" r="36" stroke-width="8" stroke="#6c63ff" fill="none"
+                                            stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="113.1">
+                                    </circle>
+                                </svg>
+                                <div class="progress-text">
+                                    <span id="achievement-progress">0</span>
+                                    <small id="achievement-all">/0</small>
+                                </div>
+                            </div>
+                            <div class="progress-info">
+                                <div class="progress-title">成就进度</div>
+                                <div class="progress-subtitle">已解锁 <span id="unlocked-count">0</span> 个成就</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="achievements-container">
+                    <!-- 成就分类 -->
+                    <div class="achievement-categories">
+                        <button class="category-btn active" data-category="all">全部成就</button>
+                        <button class="category-btn" data-category="listening">聆听成就</button>
+                        <button class="category-btn" data-category="duration">时长成就</button>
+                        <button class="category-btn" data-category="composer">作曲家成就</button>
+                        <button class="category-btn" data-category="variety">探索成就</button>
+                        <button class="category-btn" data-category="consistency">坚持成就</button>
+                    </div>
+                    
+                    <!-- 成就网格 -->
+                    <div class="achievements-grid" id="achievements-grid">
+                        <!-- 成就卡片会动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 等级页面 -->
+            <div class="page" id="page-levels">
+                <div class="page-header">
+                    <h1>⭐ 等级系统</h1>
+                    <div class="level-intro">
+                        基于你的聆听成就、时长和多样性，实时计算你的古典乐等级
+                    </div>
+                </div>
+                
+                <div class="levels-container">
+                    <!-- 当前等级卡片（放大版） -->
+                    <div class="current-level-card-large">
+                        <div class="level-card-large-header">
+                            <div class="level-icon-large" id="level-icon-large">🎵</div>
+                            <div class="level-info-large">
+                                <div class="level-badge-large" id="level-badge-large">等级 <span id="level-number-large">1</span></div>
+                                <div class="level-name-large" id="level-name-large">入门听众</div>
+                                <div class="level-desc-large" id="level-desc-large">刚开始探索古典乐世界</div>
+                            </div>
+                        </div>
+                        
+                        <div class="level-stats-large">
+                            <div class="level-stat-large">
+                                <div class="stat-number-large" id="total-score-large">0</div>
+                                <div class="stat-label-large">综合分数</div>
+                            </div>
+                            <div class="level-stat-large">
+                                <div class="stat-number-large" id="next-level-progress-large">0%</div>
+                                <div class="stat-label-large">升级进度</div>
+                            </div>
+                            <div class="level-stat-large">
+                                <div class="stat-number-large" id="ranking-percentile-large">-</div>
+                                <div class="stat-label-large">超过用户</div>
+                            </div>
+                        </div>
+                        
+                        <div class="level-progress-large">
+                            <div class="progress-bar-large">
+                                <div class="progress-fill-large" id="level-progress-fill-large" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-labels-large">
+                                <span class="current-level-large" id="current-level-large">1</span>
+                                <span class="next-level-large" id="next-level-large">2</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 所有等级列表 -->
+                    <div class="all-levels-section">
+                        <h2>所有等级</h2>
+                        <div class="levels-grid" id="levels-grid">
+                            <!-- 所有等级卡片会动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 等级构成详情 -->
+                    <div class="level-breakdown-section">
+                        <h2>📊 等级构成分析</h2>
+                        <div class="breakdown-charts">
+                            <div class="breakdown-chart-card">
+                                <h3>分数来源分布</h3>
+                                <div class="breakdown-chart" id="score-breakdown-chart">
+                                    <!-- 分数分布饼图 -->
+                                </div>
+                            </div>
+                            <div class="breakdown-chart-card">
+                                <h3>各因素得分</h3>
+                                <div class="factors-radar" id="factors-radar-chart">
+                                    <!-- 因素雷达图 -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="breakdown-table">
+                            <table class="score-breakdown-table">
+                                <thead>
+                                    <tr>
+                                        <th>因素</th>
+                                        <th>权重</th>
+                                        <th>你的得分</th>
+                                        <th>满分</th>
+                                        <th>占比</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="score-breakdown-table">
+                                    <!-- 分数构成表格会动态生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- 原有的模态框和详情页面保持不变 -->
+    <div class="modal" id="delete-modal">
+        <!-- 删除确认模态框 -->
+    </div>
+    <!-- 作曲家详情页面 -->
+<div class="composer-detail" id="composer-detail">
+    <div class="composer-header">
+        <button class="back-btn" id="back-btn">
+            <span>←</span> 返回
+        </button>
+        <div class="composer-title">
+            <h1 id="detail-composer-name">作曲家</h1>
+            <div class="composer-basic-info" id="composer-basic-info">
+                <!-- 基本信息会动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="detail-content">
+        <!-- 左侧：统计图表 -->
+        <div class="detail-stats">
+            <!-- 作品类型分布 -->
+            <div class="detail-chart-card">
+                <h3>🎵 作品类型分布</h3>
+                <div class="chart-container" style="height: 200px">
+                    <div class="composer-genre-chart" id="composer-genre-chart">
+                        <!-- 类型分布图 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 情绪分布 -->
+            <div class="detail-chart-card">
+                <h3>😌 情绪分布</h3>
+                <div class="chart-container" style="height: 200px">
+                    <div class="composer-mood-chart" id="composer-mood-chart">
+                        <!-- 情绪分布图 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 版本统计 -->
+            <div class="detail-chart-card">
+                <h3>📀 版本统计</h3>
+                <div class="composer-version-stats" id="composer-version-stats">
+                    <!-- 版本统计 -->
+                </div>
+            </div>
+            
+            <!-- 聆听时间线 -->
+            <div class="detail-chart-card">
+                <h3>📅 聆听时间线</h3>
+                <div class="composer-timeline" id="composer-timeline">
+                    <!-- 时间线 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧：作品列表 -->
+        <div class="composer-works">
+            <div class="works-header">
+                <h2>作品记录</h2>
+                <div class="works-count" id="works-count">0 部作品</div>
+            </div>
+            
+            <div class="works-list" id="composer-works-list">
+                <!-- 作品列表会动态生成 -->
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <!-- 作品详情页面 -->
+<div class="piece-detail" id="piece-detail">
+    <div class="piece-header">
+        <button class="back-btn" id="piece-back-btn">
+            <span>←</span> 返回
+        </button>
+        <div class="piece-title">
+            <h1 id="detail-piece-name">作品名称</h1>
+            <div class="piece-basic-info" id="piece-basic-info">
+                <!-- 基本信息会动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="piece-content">
+        <!-- 版本比较区域 -->
+        <div class="versions-section">
+            <div class="section-header">
+                <h2>📀 版本比较</h2>
+                <div class="version-count" id="version-count">0 个版本</div>
+            </div>
+            
+            <div class="versions-grid" id="versions-grid">
+                <!-- 版本比较卡片会动态生成 -->
+            </div>
+            
+            <!-- 版本对比表格 -->
+            <div class="comparison-table-section">
+                <h3>版本特征对比</h3>
+                <div class="comparison-table-container">
+                    <table class="comparison-table" id="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>版本</th>
+                                <th>聆听次数</th>
+                                <th>首次聆听</th>
+                                <th>最近聆听</th>
+                                <th>情绪分布</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 表格数据会动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧：详细记录和统计 -->
+        <div class="piece-sidebar">
+            <!-- 聆听统计 -->
+            <div class="detail-chart-card">
+                <h3>📊 聆听统计</h3>
+                <div class="piece-stats-grid" id="piece-stats">
+                    <!-- 统计数据会动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 情绪时间线 -->
+            <div class="detail-chart-card">
+                <h3>😌 情绪变化时间线</h3>
+                <div class="emotion-timeline" id="emotion-timeline">
+                    <!-- 情绪时间线会动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 所有聆听记录 -->
+            <div class="detail-chart-card">
+                <h3>📝 所有聆听记录</h3>
+                <div class="piece-records-list" id="piece-records-list">
+                    <!-- 记录列表会动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <!-- 快速统计面板 -->
+    <div class="quick-stats-panel" id="quick-stats">
+        <div class="quick-stats-content">
+            <h3>📈 今日统计</h3>
+            <div class="quick-stats-grid">
+                <div class="quick-stat">
+                    <div class="quick-stat-number" id="today-count">0</div>
+                    <div class="quick-stat-label">今日聆听</div>
+                </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-number" id="today-composers">0</div>
+                    <div class="quick-stat-label">今日作曲家</div>
+                </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-number" id="today-moods">0</div>
+                    <div class="quick-stat-label">今日情绪</div>
+                </div>
+            </div>
+            <button class="close-quick-stats" onclick="hideQuickStats()">关闭</button>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+
+</html>

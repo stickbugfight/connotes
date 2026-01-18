@@ -1,0 +1,980 @@
+/* ====== 博物馆页面样式 ====== */
+
+/* 博物馆介绍区域 */
+.museum-intro {
+    color: #aaa;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.museum-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.museum-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.museum-stat .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFC107;
+    margin-bottom: 5px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.museum-stat .stat-label {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* 3D博物馆视图 */
+.museum-3d-view {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    height: 400px;
+    perspective: 1200px;
+    overflow: hidden;
+}
+
+.museum-building {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateY(-15deg);
+    transition: transform 0.8s ease;
+}
+
+.museum-main-hall {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 200px;
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(108, 99, 255, 0.1));
+    border-radius: 20px;
+    border: 2px solid rgba(108, 99, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.museum-main-hall::before {
+    content: '音乐圣殿';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #aaa;
+    font-size: 1rem;
+}
+
+.museum-wings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 300px;
+}
+
+.museum-wing {
+    position: absolute;
+    width: 120px;
+    height: 180px;
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 193, 7, 0.1));
+    border-radius: 15px;
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+}
+
+.museum-wing:hover {
+    transform: translateZ(20px);
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.25), rgba(255, 193, 7, 0.2));
+    cursor: pointer;
+}
+
+.wing-1 { transform: translate(-180px, -50px) rotateY(30deg); }
+.wing-2 { transform: translate(180px, -50px) rotateY(-30deg); }
+.wing-3 { transform: translate(-180px, 70px) rotateY(30deg); }
+.wing-4 { transform: translate(180px, 70px) rotateY(-30deg); }
+
+.wing-label {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #888;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+/* 博物馆控制按钮 */
+.museum-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.museum-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ccc;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.museum-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.1);
+}
+
+.museum-btn.reset-view {
+    background: rgba(108, 99, 255, 0.2);
+    color: #a89eff;
+}
+
+/* 博物馆导航 */
+.museum-navigation {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.nav-section h3 {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-btn {
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #ccc;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(108, 99, 255, 0.1));
+    color: #a89eff;
+    border-color: #6c63ff;
+}
+
+.quick-access {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quick-access-item {
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #ccc;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quick-access-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 193, 7, 0.2);
+}
+
+/* 博物馆内容区域 */
+.museum-content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.museum-section {
+    display: none;
+}
+
+.museum-section.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-header h2 {
+    font-size: 1.8rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-stats {
+    background: rgba(108, 99, 255, 0.15);
+    color: #a89eff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* 作曲家纪念馆 */
+.composers-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.composer-exhibit {
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.08), rgba(108, 99, 255, 0.04));
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(108, 99, 255, 0.15);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.composer-exhibit:hover {
+    transform: translateY(-10px);
+    border-color: rgba(108, 99, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(108, 99, 255, 0.2);
+}
+
+.composer-exhibit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, #6c63ff, #8a84ff);
+    border-radius: 20px 20px 0 0;
+}
+
+.exhibit-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.composer-bust {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #6c63ff, #4a40e4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.composer-bust::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    border: 2px solid rgba(108, 99, 255, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.2); opacity: 0; }
+}
+
+.composer-bust.visited {
+    background: linear-gradient(135deg, #FFC107, #FFB300);
+}
+
+.exhibit-title h3 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.composer-era {
+    color: #aaa;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* 展厅统计 */
+.exhibit-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.exhibit-stat {
+    text-align: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.exhibit-stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #FFC107;
+    margin-bottom: 5px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.exhibit-stat-label {
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+/* 探索进度条 */
+.exploration-progress {
+    margin-bottom: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.progress-label {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+.progress-percentage {
+    color: #6c63ff;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, #6c63ff, #8a84ff);
+    border-radius: 4px;
+    transition: width 1s ease-out;
+}
+
+/* 作品列表 */
+.exhibit-works {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.exhibit-works h4 {
+    color: #ccc;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.works-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.work-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s;
+}
+
+.work-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(108, 99, 255, 0.2);
+}
+
+.work-name {
+    color: #fff;
+    font-weight: 500;
+}
+
+.work-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.work-times {
+    color: #aaa;
+    font-size: 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.work-favorite {
+    color: #FFC107;
+    cursor: pointer;
+}
+
+/* 时代画廊 */
+.era-progress {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 30px;
+}
+
+.eras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.era-gallery {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.08), rgba(255, 193, 7, 0.04));
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(255, 193, 7, 0.15);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.era-gallery:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 193, 7, 0.3);
+    box-shadow: 0 20px 40px rgba(255, 193, 7, 0.2);
+}
+
+.era-gallery::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, #FFC107, #FFD54F);
+    border-radius: 20px 20px 0 0;
+}
+
+.gallery-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.era-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #FFC107, #FFB300);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.gallery-title h3 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.era-period {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* 时间线走廊 */
+.timeline-corridor {
+    position: relative;
+    min-height: 400px;
+    padding-left: 50px;
+}
+
+.timeline-track {
+    position: absolute;
+    left: 24px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #6c63ff, #8a84ff, transparent);
+}
+
+.timeline-items {
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -53px;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #6c63ff;
+    border: 3px solid rgba(108, 99, 255, 0.3);
+}
+
+.timeline-content {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.timeline-date {
+    color: #6c63ff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline-music {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.timeline-meta {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.timeline-mood {
+    background: rgba(108, 99, 255, 0.2);
+    color: #a89eff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.timeline-era {
+    background: rgba(255, 193, 7, 0.15);
+    color: #FFC107;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* 个人收藏室 */
+.favorites-room {
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.05), rgba(42, 39, 100, 0.1));
+    border-radius: 25px;
+    padding: 40px;
+    border: 2px solid rgba(108, 99, 255, 0.2);
+    min-height: 400px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+.favorite-item {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.favorite-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(108, 99, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(108, 99, 255, 0.2);
+}
+
+.favorite-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: linear-gradient(135deg, #FFC107, #FFB300);
+    color: #000;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.favorite-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.favorite-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #6c63ff, #4a40e4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.favorite-info h3 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.favorite-composer {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.favorite-stars {
+    color: #FFC107;
+    font-size: 1.2rem;
+    margin: 15px 0;
+}
+
+.favorite-date {
+    color: #888;
+    font-size: 0.85rem;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 里程碑展厅 */
+.milestones-hall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.milestone-exhibit {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.milestone-exhibit.unlocked {
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(108, 99, 255, 0.05));
+    border-color: rgba(108, 99, 255, 0.2);
+}
+
+.milestone-exhibit:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.milestone-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.milestone-exhibit.unlocked .milestone-icon {
+    opacity: 1;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.milestone-title {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.milestone-desc {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.milestone-date {
+    color: #888;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.milestone-locked {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.milestone-lock-icon {
+    font-size: 2rem;
+}
+
+/* 时代进度概览 */
+.progress-overview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.progress-chart {
+    width: 120px;
+    height: 120px;
+    position: relative;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 6;
+}
+
+.progress-ring-fill {
+    fill: none;
+    stroke: #6c63ff;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transition: stroke-dashoffset 1s ease;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+}
+
+.progress-percent {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #FFC107;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.progress-label {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* 空状态 */
+.empty-exhibit {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+    font-style: italic;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.empty-text {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.empty-subtext {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .museum-navigation {
+        grid-template-columns: 1fr;
+    }
+    
+    .museum-3d-view {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .composers-gallery,
+    .eras-grid,
+    .favorites-room {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .museum-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .timeline-corridor {
+        padding-left: 30px;
+    }
+    
+    .timeline-dot {
+        left: -33px;
+    }
+}
+
+@media (max-width: 480px) {
+    .exhibit-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .exhibit-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .progress-overview {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .museum-controls {
+        bottom: 10px;
+        padding: 10px;
+    }
+    
+    .museum-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}

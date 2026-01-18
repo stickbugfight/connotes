@@ -1,0 +1,2469 @@
+/* ====== 游戏化学习路径详情样式 ====== */
+
+.path-detail-game {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* 顶部路径信息卡片 */
+.path-game-header {
+    margin-bottom: 30px;
+}
+
+.path-game-banner {
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.path-game-icon-wrapper {
+    flex-shrink: 0;
+    margin-right: 25px;
+}
+
+.path-game-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.path-game-icon:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.path-game-meta {
+    flex: 1;
+}
+
+.path-game-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+    color: #333;
+}
+
+.path-game-subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.path-game-description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+    max-width: 600px;
+}
+
+.path-game-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-badge {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    padding: 12px 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-badge:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.stat-icon {
+    font-size: 22px;
+    margin-right: 12px;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666;
+    margin-top: 2px;
+}
+
+/* 游戏地图容器 */
+.game-map-container {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.game-map-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.game-map-title h3 {
+    font-size: 22px;
+    color: #333;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.map-progress {
+    width: 300px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6c63ff, #8a84ff);
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+.progress-text {
+    font-size: 13px;
+    color: #666;
+    text-align: right;
+}
+
+/* 游戏地图 */
+.game-map {
+    position: relative;
+    min-height: 200px;
+    padding: 20px 0;
+}
+
+/* 连接线 */
+.stage-connectors {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.connector {
+    position: absolute;
+    width: 25%;
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    transition: all 0.5s ease;
+}
+
+.connector.completed {
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+.connector.unlocked {
+    background: #6c63ff;
+}
+
+.connector.locked {
+    background: #e0e0e0;
+}
+
+/* 关卡节点容器 */
+.stage-nodes {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    padding: 0 10px;
+    width: 90%;
+}
+
+/* 关卡节点 */
+.stage-node {
+    width: 15%;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: relative;
+    margin-left: -10px;
+}
+
+.stage-node:hover {
+    transform: translateY(-10px);
+}
+
+.stage-node.completed .node-badge {
+    background: linear-gradient(135deg, #4CAF50, #8BC34A);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+}
+
+.stage-node.in-progress .node-badge {
+    background: linear-gradient(135deg, #FF9800, #FFC107);
+    box-shadow: 0 8px 20px rgba(255, 152, 0, 0.3);
+}
+
+.stage-node.unlocked .node-badge {
+    background: linear-gradient(135deg, #6c63ff, #8a84ff);
+    box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+}
+
+.stage-node.locked .node-badge {
+    background: linear-gradient(135deg, #9e9e9e, #bdbdbd);
+    box-shadow: 0 8px 20px rgba(158, 158, 158, 0.2);
+    filter: grayscale(0.5);
+    opacity: 0.7;
+}
+
+.stage-node.locked {
+    cursor: not-allowed;
+}
+
+.node-badge {
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.node-number {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.node-icon {
+    font-size: 28px;
+    color: white;
+}
+
+.node-info {
+    text-align: center;
+}
+
+.node-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 10px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.node-progress {
+    display: flex;
+    justify-content: center;
+}
+
+.progress-circle {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+.progress-circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-circle-fill {
+    stroke-linecap: round;
+    transition: stroke-dasharray 1.5s ease;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 关卡详情容器 */
+.stage-detail-container {
+    background: white;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    max-height: 0;
+    opacity: 0;
+}
+
+.stage-detail-container.expanded {
+    max-height: 1000px;
+    opacity: 1;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.stage-detail-placeholder {
+    padding: 50px 20px;
+    text-align: center;
+    color: #999;
+}
+
+.placeholder-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.placeholder-text {
+    font-size: 16px;
+}
+
+/* 展开的关卡详情 */
+.stage-detail-expanded {
+    padding: 25px;
+}
+
+.stage-detail-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.stage-detail-icon {
+    font-size: 36px;
+    margin-right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #6c63ff20, #6c63ff40);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stage-detail-info {
+    flex: 1;
+}
+
+.stage-detail-name {
+    font-size: 22px;
+    color: #333;
+    margin: 0 0 8px 0;
+}
+
+.stage-detail-description {
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.stage-detail-progress {
+    display: flex;
+    gap: 15px;
+}
+
+.progress-badge {
+    display: flex;
+    align-items: center;
+    background: #f5f5f5;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.badge-icon {
+    margin-right: 5px;
+}
+
+.close-detail-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.close-detail-btn:hover {
+    background: #f5f5f5;
+    color: #333;
+}
+
+/* 详情内容 */
+.stage-detail-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.detail-section h4 {
+    font-size: 18px;
+    color: #333;
+    margin: 0 0 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-icon {
+    font-size: 20px;
+}
+
+/* 作品网格 */
+.works-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.work-game-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 12px 15px;
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.work-game-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.work-game-card.completed {
+    border-color: #4CAF50;
+    background: rgba(76, 175, 80, 0.05);
+}
+
+.work-game-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 18px;
+}
+
+.work-game-card.completed .work-game-icon {
+    background: #4CAF50;
+    color: white;
+}
+
+.work-game-info {
+    flex: 1;
+}
+
+.work-game-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.work-game-type {
+    font-size: 12px;
+    color: #666;
+}
+
+.work-game-status {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: #f5f5f5;
+    color: #666;
+}
+
+.work-game-status.completed {
+    background: #4CAF50;
+    color: white;
+}
+
+/* 知识点网格 */
+.knowledge-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.knowledge-game-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 12px 15px;
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.knowledge-game-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.knowledge-game-card.completed {
+    border-color: #2196F3;
+    background: rgba(33, 150, 243, 0.05);
+}
+
+.knowledge-game-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.knowledge-game-card.completed .knowledge-game-number {
+    background: #2196F3;
+    color: white;
+}
+
+.knowledge-game-text {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+}
+
+.knowledge-game-status {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: #f5f5f5;
+    color: #666;
+    flex-shrink: 0;
+}
+
+.knowledge-game-status.completed {
+    background: #2196F3;
+    color: white;
+}
+
+/* 统计卡片 */
+.path-summary-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.summary-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.summary-icon {
+    font-size: 24px;
+    margin-right: 12px;
+}
+
+.summary-card h4 {
+    font-size: 18px;
+    color: #333;
+    margin: 0;
+}
+
+/* 作品分解 */
+.works-stage {
+    margin-bottom: 15px;
+}
+
+.stage-name {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.works-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.works-progress .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #f0f0f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.works-count {
+    font-size: 12px;
+    color: #666;
+    min-width: 40px;
+}
+
+.works-total {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-label {
+    font-size: 14px;
+    color: #666;
+}
+
+.total-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 知识点列表 */
+.knowledge-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.knowledge-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.knowledge-item:last-child {
+    border-bottom: none;
+}
+
+.knowledge-checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 2px solid #ddd;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.knowledge-checkbox.checked {
+    background: #2196F3;
+    border-color: #2196F3;
+}
+
+.knowledge-text {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+}
+
+.knowledge-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    color: #666;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+.knowledge-total {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 完成奖励区域 */
+.completion-rewards {
+    background: linear-gradient(135deg, #6c63ff10, #8a84ff20);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.rewards-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.rewards-icon {
+    font-size: 36px;
+    margin-right: 15px;
+}
+
+.rewards-header h3 {
+    font-size: 24px;
+    color: #333;
+    margin: 0;
+}
+
+.rewards-content {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.reward-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 180px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.reward-card:hover {
+    transform: translateY(-5px);
+}
+
+.reward-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.reward-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.reward-desc {
+    font-size: 14px;
+    color: #666;
+}
+
+.view-certificate-btn {
+    background: linear-gradient(135deg, #6c63ff, #8a84ff);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+}
+
+.view-certificate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(108, 99, 255, 0.4);
+}
+
+.btn-icon {
+    font-size: 20px;
+}
+
+/* 鼓励区域 */
+.path-encouragement {
+    background: linear-gradient(135deg, #FF980010, #FFC10720);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.encouragement-content {
+    display: flex;
+    align-items: center;
+}
+
+.encouragement-icon {
+    font-size: 48px;
+    margin-right: 20px;
+}
+
+.encouragement-text h4 {
+    font-size: 20px;
+    color: #333;
+    margin: 0 0 8px 0;
+}
+
+.encouragement-text p {
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.next-target {
+    font-weight: 600;
+    color: #FF9800;
+    font-size: 15px;
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .path-game-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .path-game-icon-wrapper {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    
+    .path-game-stats {
+        justify-content: center;
+    }
+    
+    .stage-nodes {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+    
+    .stage-node {
+        width: 45%;
+        margin-bottom: 20px;
+    }
+    
+    .stage-detail-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .path-summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .stage-node {
+        width: 100%;
+    }
+    
+    .game-map-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .map-progress {
+        width: 100%;
+    }
+    
+    .path-game-stats {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .stat-badge {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .rewards-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .reward-card {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* ====== 深色主题游戏化学习路径详情样式 ====== */
+
+.dark-theme {
+    color: #e0e0e0;
+}
+
+.path-detail-game {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* 顶部路径信息卡片 */
+.path-game-header {
+    margin-bottom: 30px;
+    padding: 20px;
+}
+
+.path-game-banner {
+    display: flex;
+    align-items: center;
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.path-game-banner:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.path-game-icon-wrapper {
+    flex-shrink: 0;
+    margin-right: 25px;
+}
+
+.path-game-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: white;
+    transition: transform 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.path-game-icon::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.path-game-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.path-game-icon:hover::before {
+    opacity: 1;
+}
+
+.path-game-meta {
+    flex: 1;
+}
+
+.path-game-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #ffffff 0%, #a0a0c0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.path-game-subtitle {
+    font-size: 18px;
+    color: #a0a0c0;
+    margin-bottom: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.path-game-description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #b0b0d0;
+    margin-bottom: 25px;
+    max-width: 700px;
+}
+
+.path-game-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-badge {
+    display: flex;
+    align-items: center;
+    border-radius: 15px;
+    padding: 15px 22px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    min-width: 180px;
+}
+
+.stat-badge:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.stat-icon {
+    font-size: 26px;
+    margin-right: 15px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #b0b0d0;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* 游戏地图容器 */
+.game-map-container {
+    background: linear-gradient(135deg, rgba(20, 20, 35, 0.8) 0%, rgba(30, 30, 50, 0.6) 100%);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 0 20px 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.game-map-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-map-title h3 {
+    font-size: 24px;
+    color: #ffffff;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.map-progress {
+    width: 350px;
+}
+
+.progress-track {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.progress-text {
+    font-size: 14px;
+    color: #a0a0c0;
+    text-align: right;
+    font-weight: 500;
+}
+
+/* 游戏地图 */
+.game-map {
+    position: relative;
+    min-height: 250px;
+    padding: 30px 0;
+}
+
+/* 连接线 */
+.stage-connectors {
+    position: absolute;
+    top: 50%;
+    left: 50px;
+    right: 50px;
+    height: 6px;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.connector {
+    position: absolute;
+    width: 25%;
+    height: 6px;
+    border-radius: 3px;
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.connector.completed {
+    box-shadow: 0 0 20px rgba(108, 99, 255, 0.5);
+}
+
+.connector.unlocked {
+    background: linear-gradient(90deg, rgba(108, 99, 255, 0.6), rgba(108, 99, 255, 0.3));
+}
+
+.connector.locked {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 关卡节点容器 */
+.stage-nodes {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    padding: 0 10px;
+}
+
+/* 关卡节点 */
+.stage-node {
+    width: 22%;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    padding: 15px;
+    border-radius: 20px;
+    background: rgba(30, 30, 45, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stage-node:hover {
+    transform: translateY(-15px) scale(1.05);
+    background: rgba(40, 40, 60, 0.8);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stage-node.locked {
+    cursor: not-allowed;
+    filter: grayscale(0.7);
+    opacity: 0.6;
+}
+
+.stage-node.locked:hover {
+    transform: none;
+    background: rgba(30, 30, 45, 0.5);
+    box-shadow: none;
+}
+
+.node-badge {
+    width: 80px;
+    height: 80px;
+    border-radius: 25px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.stage-node:hover .node-badge {
+    transform: rotate(10deg) scale(1.1);
+}
+
+.node-number {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    z-index: 3;
+}
+
+.node-icon {
+    font-size: 32px;
+    color: white;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+}
+
+.node-info {
+    text-align: center;
+}
+
+.node-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: #ffffff;
+    margin-bottom: 15px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* 小关卡预览 */
+.mini-works-preview {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.mini-work {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.mini-work.completed {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    border-color: rgba(76, 175, 80, 0.5);
+    box-shadow: 0 3px 10px rgba(76, 175, 80, 0.3);
+}
+
+.mini-work.more {
+    background: rgba(108, 99, 255, 0.2);
+    border-color: rgba(108, 99, 255, 0.4);
+    color: #a0a0ff;
+}
+
+.node-progress {
+    display: flex;
+    justify-content: center;
+}
+
+.progress-circle {
+    position: relative;
+    width: 70px;
+    height: 70px;
+}
+
+.progress-circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+.progress-circle-bg {
+    stroke: rgba(255, 255, 255, 0.1);
+}
+
+.progress-circle-fill {
+    stroke-linecap: round;
+    transition: stroke-dasharray 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* 关卡状态指示器 */
+.node-status-indicator {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: white;
+    z-index: 3;
+}
+
+.node-status-indicator.completed {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    box-shadow: 0 3px 10px rgba(76, 175, 80, 0.4);
+}
+
+.node-status-indicator.in-progress {
+    background: linear-gradient(135deg, #FF9800, #EF6C00);
+    box-shadow: 0 3px 10px rgba(255, 152, 0, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.node-status-indicator.locked {
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* 关卡详情容器 */
+.stage-detail-container {
+    background: rgba(20, 20, 35, 0.8);
+    border-radius: 20px;
+    margin: 0 20px 30px;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-height: 0;
+    opacity: 0;
+    border: 1px solid transparent;
+}
+
+.stage-detail-container.expanded {
+    max-height: 2000px;
+    opacity: 1;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.stage-detail-placeholder {
+    padding: 60px 20px;
+    text-align: center;
+    color: #a0a0c0;
+}
+
+.placeholder-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.placeholder-text {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.placeholder-hint {
+    font-size: 14px;
+    color: #8080a0;
+}
+
+/* 展开的关卡详情 */
+.stage-detail-expanded {
+    padding: 30px;
+}
+
+.stage-detail-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stage-detail-icon {
+    font-size: 40px;
+    margin-right: 25px;
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+
+.stage-detail-info {
+    flex: 1;
+}
+
+.stage-detail-name {
+    font-size: 26px;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.stage-detail-description {
+    color: #b0b0d0;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.stage-detail-progress {
+    display: flex;
+    gap: 20px;
+}
+
+.progress-badge {
+    display: flex;
+    align-items: center;
+    padding: 10px 18px;
+    border-radius: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s ease;
+}
+
+.progress-badge:hover {
+    transform: translateY(-3px);
+}
+
+.badge-icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.close-detail-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #a0a0c0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.close-detail-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+
+/* 小关卡地图容器 */
+.mini-game-map-container {
+    background: rgba(25, 25, 40, 0.8);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.mini-map-title {
+    font-size: 20px;
+    color: #ffffff;
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.mini-map-subtitle {
+    font-size: 14px;
+    color: #a0a0c0;
+    font-weight: normal;
+    margin-left: auto;
+}
+
+/* 小关卡地图 */
+.mini-game-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.mini-work-node {
+    position: relative;
+    width: 220px;
+    background: linear-gradient(135deg, rgba(40, 40, 60, 0.8), rgba(30, 30, 50, 0.6));
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.mini-work-node:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.mini-work-node.completed {
+    border-color: rgba(76, 175, 80, 0.5);
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(46, 125, 50, 0.1));
+}
+
+.mini-work-node.current {
+    border-color: rgba(255, 152, 0, 0.5);
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.15), rgba(239, 108, 0, 0.1));
+    animation: currentPulse 2s infinite;
+}
+
+@keyframes currentPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 152, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0); }
+}
+
+.mini-work-node.locked {
+    filter: grayscale(0.8);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.mini-work-node.locked:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.mini-work-badge {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.mini-work-node.completed .mini-work-badge {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+}
+
+.mini-work-node.current .mini-work-badge {
+    background: linear-gradient(135deg, #FF9800, #EF6C00);
+}
+
+.mini-work-number {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 3px 10px rgba(255, 107, 107, 0.4);
+}
+
+.mini-work-icon {
+    font-size: 20px;
+    color: white;
+}
+
+.mini-work-info {
+    margin-bottom: 15px;
+}
+
+.mini-work-name {
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 5px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.mini-work-type {
+    font-size: 13px;
+    color: #a0a0c0;
+    margin-bottom: 8px;
+}
+
+.mini-work-knowledge {
+    font-size: 12px;
+    color: #b0b0d0;
+    line-height: 1.4;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border-left: 3px solid rgba(108, 99, 255, 0.5);
+}
+
+.mini-work-status {
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #b0b0d0;
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.mini-work-node.completed .mini-work-status {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    color: white;
+}
+
+.mini-work-node.current .mini-work-status {
+    background: linear-gradient(135deg, #FF9800, #EF6C00);
+    color: white;
+}
+
+/* 小关卡连接线 */
+.mini-connector {
+    position: absolute;
+    top: 50%;
+    right: -10px;
+    width: 20px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-50%);
+}
+
+.mini-connector.completed {
+    background: linear-gradient(90deg, #4CAF50, #2E7D32);
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+/* 详情内容 */
+.stage-detail-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.detail-section h4 {
+    font-size: 20px;
+    color: #ffffff;
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.section-icon {
+    font-size: 24px;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+}
+
+/* 知识点网格 */
+.knowledge-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.knowledge-game-card {
+    display: flex;
+    align-items: center;
+    background: rgba(40, 40, 60, 0.8);
+    border-radius: 15px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.knowledge-game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2196F3, #0D47A1);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.knowledge-game-card:hover::before {
+    transform: translateX(0);
+}
+
+.knowledge-game-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.knowledge-game-card.completed {
+    border-color: rgba(33, 150, 243, 0.5);
+}
+
+.knowledge-game-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-right: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.knowledge-game-card.completed .knowledge-game-number {
+    color: white;
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+}
+
+.knowledge-game-text {
+    flex: 1;
+    font-size: 15px;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.knowledge-game-status {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #b0b0d0;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.knowledge-game-card.completed .knowledge-game-status {
+    color: white;
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+/* 关卡统计 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.stat-item-mini {
+    background: rgba(40, 40, 60, 0.8);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item-mini:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stat-mini-icon {
+    font-size: 28px;
+    margin-right: 15px;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+}
+
+.stat-mini-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-mini-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.stat-mini-label {
+    font-size: 12px;
+    color: #a0a0c0;
+    letter-spacing: 0.5px;
+}
+
+/* 关卡行动按钮 */
+.stage-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stage-action-btn {
+    padding: 16px 30px;
+    border-radius: 15px;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.stage-action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.7s ease;
+}
+
+.stage-action-btn:hover::before {
+    left: 100%;
+}
+
+.stage-action-btn:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.btn-icon {
+    font-size: 20px;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+}
+
+/* 统计卡片 */
+.path-summary-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 0 20px 30px;
+}
+
+.summary-card {
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.summary-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.summary-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-icon {
+    font-size: 28px;
+    margin-right: 18px;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.summary-card h4 {
+    font-size: 20px;
+    color: #ffffff;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 作品分解 */
+.works-breakdown {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 25px;
+}
+
+.works-stage {
+    margin-bottom: 20px;
+}
+
+.stage-name {
+    font-size: 14px;
+    color: #b0b0d0;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.works-progress {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.works-progress .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.works-progress .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.works-count {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 700;
+    min-width: 50px;
+    text-align: right;
+}
+
+.works-total {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-label {
+    font-size: 15px;
+    color: #b0b0d0;
+    font-weight: 600;
+}
+
+.total-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 知识点列表 */
+.knowledge-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 25px;
+}
+
+.knowledge-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+}
+
+.knowledge-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.knowledge-item:last-child {
+    border-bottom: none;
+}
+
+.knowledge-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: white;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.knowledge-checkbox.checked {
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+}
+
+.knowledge-text {
+    flex: 1;
+    font-size: 15px;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.knowledge-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #b0b0d0;
+    margin-left: 10px;
+    flex-shrink: 0;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.knowledge-item:hover .knowledge-badge {
+    transform: scale(1.1);
+}
+
+.knowledge-total {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 完成奖励区域 */
+.completion-rewards {
+    border-radius: 20px;
+    padding: 40px;
+    margin: 0 20px 30px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.completion-rewards:hover {
+    transform: translateY(-10px);
+}
+
+.rewards-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.rewards-icon {
+    font-size: 50px;
+    margin-right: 20px;
+    filter: drop-shadow(0 4px 15px rgba(255, 215, 0, 0.4));
+}
+
+.rewards-header h3 {
+    font-size: 28px;
+    color: #ffffff;
+    margin: 0;
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+}
+
+.rewards-content {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.reward-card {
+    border-radius: 20px;
+    padding: 25px;
+    width: 200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(5px);
+}
+
+.reward-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.reward-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.reward-title {
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.reward-desc {
+    font-size: 15px;
+    color: #b0b0d0;
+    line-height: 1.5;
+}
+
+.view-certificate-btn {
+    padding: 18px 40px;
+    border-radius: 25px;
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.view-certificate-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.view-certificate-btn:hover::after {
+    opacity: 1;
+}
+
+.view-certificate-btn:hover {
+    transform: translateY(-8px) scale(1.05);
+}
+
+/* 鼓励区域 */
+.path-encouragement {
+    border-radius: 20px;
+    padding: 30px;
+    margin: 0 20px 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+
+.path-encouragement:hover {
+    transform: translateY(-5px);
+}
+
+.encouragement-content {
+    display: flex;
+    align-items: center;
+}
+
+.encouragement-icon {
+    font-size: 60px;
+    margin-right: 25px;
+    filter: drop-shadow(0 4px 15px rgba(255, 152, 0, 0.4));
+}
+
+.encouragement-text h4 {
+    font-size: 22px;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.encouragement-text p {
+    color: #b0b0d0;
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.next-target {
+    font-weight: 700;
+    color: #FF9800;
+    font-size: 16px;
+    padding: 10px 20px;
+    background: rgba(255, 152, 0, 0.1);
+    border-radius: 15px;
+    display: inline-block;
+    border: 1px solid rgba(255, 152, 0, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .stage-nodes {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+    
+    .stage-node {
+        width: 45%;
+        margin-bottom: 20px;
+    }
+    
+    .mini-game-map {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 20px;
+    }
+    
+    .mini-work-node {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 992px) {
+    .path-game-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .path-game-icon-wrapper {
+        margin-right: 0;
+        margin-bottom: 25px;
+    }
+    
+    .path-game-stats {
+        justify-content: center;
+    }
+    
+    .stage-node {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto 30px;
+    }
+    
+    .stage-detail-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .path-summary-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .rewards-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .reward-card {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .encouragement-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .encouragement-icon {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-map-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .map-progress {
+        width: 100%;
+    }
+    
+    .stage-detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .stage-detail-icon {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    
+    .stage-detail-progress {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .stage-actions {
+        flex-direction: column;
+    }
+    
+    .stage-action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .path-game-stats {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .stat-badge {
+        width: 100%;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-map-container,
+    .stage-detail-container,
+    .path-summary-cards,
+    .completion-rewards,
+    .path-encouragement {
+        margin-left: 10px;
+        margin-right: 10px;
+        padding: 20px;
+    }
+    
+    .path-game-header {
+        padding: 10px;
+    }
+    
+    .path-game-banner {
+        padding: 20px;
+    }
+}
